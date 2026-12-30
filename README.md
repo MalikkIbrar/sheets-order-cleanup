@@ -13,7 +13,10 @@ Turns a messy "Orders" tab into three tabs without touching the original:
 - **Summary**: orders and total per month
 
 Columns in "Orders": Order ID, Date, Customer, Email, Amount.
-Dates: a date cell, YYYY-MM-DD or DD/MM/YYYY (day first).
+Dates: a date cell, YYYY-MM-DD, or DD/MM/YYYY text (day first).
+Note: if Google Sheets has already turned what you typed into a date, the sheet's locale decides
+its meaning. In a US-locale sheet `05/12/2026` is 12 May, not 5 December (so the image above,
+which reads it as text, differs there). Set File > Settings > Locale to match your data first.
 
 ## Use
 1. In a Google Sheet open Extensions, then Apps Script.
@@ -21,5 +24,5 @@ Dates: a date cell, YYYY-MM-DD or DD/MM/YYYY (day first).
 3. Choose **Order tools > Clean orders**.
 
 ## Test
-`node test.js` checks the cleaning rules. The spreadsheet functions are not covered by it,
-and the script has not yet been run inside a real Google Sheet.
+`node test.js` checks the cleaning rules. The script was also run once in a real Google Sheet
+on the sample rows, from the **Order tools** menu: 3 clean rows and 3 problems, as expected.
