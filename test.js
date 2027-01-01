@@ -29,5 +29,8 @@ assert.deepStrictEqual(plain(problems), [
 ]);
 assert.strictEqual(parseDate('nonsense'), '');
 assert.strictEqual(parseAmount('-5'), null);
+// comma decimals must be flagged, never read as a bigger or smaller number
+for (const bad of ['12,50', '1.200,50', '1,2,3', '1.200', '$1.200']) assert.strictEqual(parseAmount(bad), null, bad);
+assert.strictEqual(parseAmount('1,234,567.5'), 1234567.5);
 assert.deepStrictEqual(plain(monthlySummary(clean)), [['2026-11', 1, 1200.5], ['2026-12', 2, 0.3]]);
 console.log('all tests passed');

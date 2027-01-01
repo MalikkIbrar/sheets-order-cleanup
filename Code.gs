@@ -65,8 +65,9 @@ function isoDate(y, m, d) {
 /** "$1,200.50" -> 1200.5. Returns null for text, blanks and negatives. */
 function parseAmount(value) {
   if (typeof value === 'number') return value >= 0 ? value : null;
-  var text = String(value).replace(/[$,\s]/g, '');
-  return /^\d+(\.\d+)?$/.test(text) ? Number(text) : null;
+  var text = String(value).replace(/[$\s]/g, '');
+  // commas only as thousands separators and at most 2 decimals, so "12,50" or "1.200" is flagged, not guessed
+  return /^(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/.test(text) ? Number(text.replace(/,/g, '')) : null;
 }
 
 /** One row per month: month, orders, total. */
